@@ -6,9 +6,9 @@ This roadmap describes intended phases, not promised delivery dates. A phase is 
 - [x] Public repository created.
 - [x] Initial architecture specification.
 - [x] Initial security and contribution policies.
-- [ ] Select and add project license.
-- [ ] Define initial portable schemas.
-- [ ] Add automated documentation and schema validation.
+- [x] Select and add project license (Apache-2.0).
+- [x] Define initial portable schemas (capabilities, agents, and ecosystem configuration).
+- [x] Add automated schema validation, tests, linting, and Continuous Integration (CI).
 
 ## Phase 1 — Portable Ecosystem Foundation
 - User configuration model.
