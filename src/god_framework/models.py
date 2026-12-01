@@ -1,7 +1,6 @@
 """Versioned, provider-neutral data contracts for ecosystem configuration."""
 
-from enum import StrEnum
-from typing import Annotated
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
@@ -9,23 +8,9 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 Identifier = Annotated[str, Field(pattern=r"^[a-z][a-z0-9-]{1,62}$")]
 
 
-class SetupMode(StrEnum):
-    EXPRESS = "express"
-    CUSTOM = "custom"
-
-
-class CapabilityType(StrEnum):
-    SKILL = "skill"
-    MODULE = "module"
-    WORKFLOW = "workflow"
-    TOOL = "tool"
-
-
-class RiskLevel(StrEnum):
-    LOW = "low"
-    MEDIUM = "medium"
-    HIGH = "high"
-    CRITICAL = "critical"
+SetupMode = Literal["express", "custom"]
+CapabilityType = Literal["skill", "module", "workflow", "tool"]
+RiskLevel = Literal["low", "medium", "high", "critical"]
 
 
 class SourceMetadata(BaseModel):
@@ -53,7 +38,7 @@ class CapabilityDefinition(BaseModel):
     dependencies: list[Identifier] = Field(default_factory=list)
     compatible_adapters: list[str] = Field(default_factory=list)
     required_permissions: list[str] = Field(default_factory=list)
-    risk: RiskLevel = RiskLevel.LOW
+    risk: RiskLevel = "low"
     validation_status: str = Field(
         default="unverified", pattern=r"^(unverified|validated|deprecated)$"
     )
