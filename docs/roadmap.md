@@ -1,0 +1,61 @@
+# Project Roadmap
+
+This roadmap describes intended phases, not promised delivery dates. A phase is complete only when its acceptance criteria and tests are satisfied.
+
+## Phase 0 — Foundation
+- [x] Public repository created.
+- [x] Initial architecture specification.
+- [x] Initial security and contribution policies.
+- [ ] Select and add project license.
+- [ ] Define initial portable schemas.
+- [ ] Add automated documentation and schema validation.
+
+## Phase 1 — Portable Ecosystem Foundation
+- User configuration model.
+- Workspace definition.
+- Agent specification.
+- Capability registry.
+- Configuration export and import.
+- Validation tests.
+
+## Phase 2 — Personalized Discovery
+- Conversation importer.
+- Privacy controls.
+- Conversation normalization.
+- Usage pattern analysis.
+- Agent recommendations.
+- Skill matching.
+
+## Phase 3 — Agent Generation
+- Agent builder.
+- Reusable templates.
+- Permission model.
+- Configuration generation.
+- User approval.
+
+## Phase 4 — Activation and Runtime
+- Single entry point.
+- Automatic routing.
+- Context preservation.
+- Initial runtime integration.
+- Platform adapter interface.
+
+## Phase 5 — Platform Expansion
+- OpenAI adapter.
+- Microsoft adapter.
+- Web application.
+- Custom runtime.
+
+## Phase 6 — Evolution and Human Growth
+- Evaluation engine.
+- GOD Evolution Engine.
+- Health monitoring.
+- Backup and recovery.
+- Human Growth Engine.
+
+## Phase 7 — Enterprise Readiness
+- Tenant isolation.
+- Administrative controls.
+- Audit logging.
+- Enterprise deployment.
+- White-label support.
