@@ -1,14 +1,15 @@
 # Changelog
 
-All notable project changes will be documented here.
+All notable project changes are documented here.
 
 ## Unreleased
 
 ### Added
-- Initial public repository documentation.
-- Technical Architecture Specification v0.2.
-- Architecture decisions for platform independence, controlled evolution, single entry point, and optional conversation import.
-- Initial onboarding, security, contribution, and roadmap documentation.
+- Versioned portable ecosystem ZIP bundles with a manifest and SHA-256 integrity checks.
+- Validated export/import for ecosystem and capability definitions.
+- Archive structure, size-limit, duplicate-key, schema, dependency, and reference validation.
+- Portable bundle documentation and automated round-trip/security tests.
 
-### Notes
-- No executable runtime or production-ready agent functionality is claimed in this initial foundation.
+### Security
+- Export excludes credentials, conversation transcripts, and runtime deployment secrets by design.
+- Import validates archive entries without extracting user-controlled paths.
