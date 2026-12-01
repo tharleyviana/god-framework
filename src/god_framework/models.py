@@ -68,6 +68,13 @@ class AgentDefinition(BaseModel):
     )
     version: str = Field(default="0.1.0", pattern=r"^\d+\.\d+\.\d+$")
 
+    @field_validator("capability_ids", "permissions")
+    @classmethod
+    def reject_duplicate_agent_values(cls, values: list[str]) -> list[str]:
+        if len(values) != len(set(values)):
+            raise ValueError("Duplicate values are not allowed.")
+        return values
+
 
 class EcosystemConfig(BaseModel):
     """Portable configuration shared by Express and Custom Setup."""
