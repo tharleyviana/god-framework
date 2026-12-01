@@ -11,12 +11,13 @@ This roadmap describes intended phases, not promised delivery dates. A phase is 
 - [x] Add automated schema validation, tests, linting, and Continuous Integration (CI).
 
 ## Phase 1 — Portable Ecosystem Foundation
-- User configuration model.
-- Workspace definition.
-- Agent specification.
-- Capability registry.
-- Configuration export and import.
-- Validation tests.
+- [x] User and workspace identifiers in the ecosystem configuration.
+- [x] Agent specification.
+- [x] Capability registry and dependency validation.
+- [x] Versioned ecosystem export and import bundles.
+- [x] Bundle integrity, schema, dependency, and reference validation.
+- [ ] Configuration migration between future schema versions.
+- [ ] User-facing backup and restore workflow.
 
 ## Phase 2 — Personalized Discovery
 - Conversation importer.
