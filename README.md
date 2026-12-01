@@ -54,4 +54,4 @@ All public repository content, including documentation, code comments, issues, t
 
 ## License
 
-No license has been selected yet. Until a license is added, standard copyright applies and reuse is not automatically granted.
+This project is licensed under the [Apache License 2.0](LICENSE).
