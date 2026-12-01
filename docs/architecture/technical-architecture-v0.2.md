@@ -12,9 +12,9 @@ GOD Framework helps individuals and organizations create, operate, personalize, 
 
 The framework supports:
 - **B2C:** personal AI ecosystems.
-- **B2B:** governed AI ecosystems for teams, departments, and enterprises.
+- **B2B:** individually configured ecosystems for businesses and their users.
 
-The architecture is modular, platform-independent, hybrid, and designed for controlled evolution.
+The architecture is modular, platform-independent, hybrid, and designed for controlled evolution. Personal and business deployments share the same core pipeline, but each user or business receives its own configuration, agents, capabilities, permissions, and evolution path. The product does not impose one identical agent ecosystem across an entire company.
 
 ## 2. Product principles
 
@@ -132,13 +132,19 @@ Recommends relevant learning resources, prioritizes free courses and materials, 
 
 The default interaction is: open one assistant, describe a task naturally, let GOD route it to an appropriate specialist where supported, and receive an integrated result.
 
-The project retains the name GOD Framework, while the end-user assistant name is configurable. Organizations may use their own identity. White-label support is subject to technical feasibility.
+The project retains the name GOD Framework, while the end-user assistant name is configurable. An individual or a business can choose an assistant identity that fits its context.
+
+For business deployments, the default model is **one tailored ecosystem per intended user or business context**, not one centrally imposed set of identical agents for every employee. A business can use the same onboarding, discovery, configuration, deployment, and evolution pipeline as an individual, while keeping each resulting ecosystem appropriately distinct. Shared company-wide administration or shared agent catalogues may be considered later, but are not required for the initial product.
+
+A business may choose to deploy a specialist such as Oracle into a separate project or workspace, where the target platform supports that deployment. This does not mean every employee must use the same assistant or configuration. Platform-specific deployment constraints still apply.
 
 Progressive disclosure keeps the default experience simple and exposes advanced settings only when useful.
 
 ## 6. Enterprise architecture
 
-Enterprise support requires tenant isolation, role-based access control, organization policies, audit logs, administrative approvals, data retention controls, integration governance, credential isolation, deployment environments, and usage monitoring. Cross-organization data access must be prevented and tested.
+Business support should preserve the same personalized pipeline used for individual ecosystems. Each business deployment can have its own configuration, specialist agents, capabilities, integrations, permissions, and evolution history. The initial product should avoid forcing a single standardized agent setup across all employees.
+
+Where a business has multiple users, the design must make the intended ownership and data boundaries explicit. Strong tenant isolation, role-based access control, audit logs, credential isolation, and administrative controls become necessary when shared organizational infrastructure or multi-user services are introduced. A separate project or workspace for a business specialist (for example, Oracle) is a possible deployment pattern where the platform supports it. Advanced company-wide administration and shared ecosystem management are future considerations, not MVP requirements.
 
 ## 7. Security architecture
 
@@ -184,7 +190,7 @@ Prioritize free and open-source tools during validation. Paid infrastructure mus
 5. **Activation and runtime:** single entry point, routing, context preservation, first runtime adapter.
 6. **Platform expansion:** OpenAI, Microsoft, web, and custom runtime adapters.
 7. **Evolution and Human Growth:** evaluation, controlled evolution, monitoring, backup, learning recommendations.
-8. **Enterprise readiness:** tenant isolation, administration, audit, enterprise deployment, white-label support.
+8. **Business deployment expansion:** tailored business onboarding, separate project/workspace deployments, appropriate data boundaries, and optional administrative features. Company-wide standardized agent ecosystems are not an initial requirement.
 
 ## 11. Initial acceptance criteria
 
@@ -205,7 +211,7 @@ Prioritize free and open-source tools during validation. Paid infrastructure mus
 | G-013 | Permanent evolution changes require approval. |
 | G-014 | Evolution changes are versioned and reversible. |
 | G-015 | Health reports distinguish evidence from missing evidence. |
-| G-016 | Enterprise workspaces are isolated. |
+| G-016 | Business and personal workspaces enforce their defined data boundaries. |
 | G-017 | Learning recommendations explain relevance. |
 | G-018 | Initial workflows can be validated without paid infrastructure. |
 | G-019 | Public repository assets are in English. |
