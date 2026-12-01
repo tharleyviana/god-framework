@@ -1,0 +1,57 @@
+# GOD Framework
+
+**A platform-independent framework for building personalized AI ecosystems.**
+
+GOD Framework helps individuals and organizations create, operate, personalize, and continuously improve AI ecosystems without requiring users to understand the technical complexity behind them.
+
+> One simple entry point. A personalized ecosystem. Multiple capabilities. Continuous controlled evolution. A more capable user.
+
+## Product direction
+
+- **Individuals:** personal AI ecosystems adapted to real needs.
+- **Organizations:** governed AI ecosystems for teams, departments, and business processes.
+
+## Core principles
+
+- Zero Technical Knowledge Required.
+- Express Setup and Custom Setup, powered by the same architecture.
+- One assistant entry point with automatic routing where supported.
+- Optional, user-provided conversation import.
+- Reuse before creating new capabilities or agents.
+- Controlled, approved, versioned, and reversible evolution.
+- Human learning and growth recommendations.
+- Privacy, security, and workspace isolation by design.
+
+## Major subsystems
+
+GOD Core, Onboarding Engine, Activation and Interaction Layer, Conversation Intelligence, Agent Discovery Engine, Capability Library, Agent Builder, Deployment Manager, Platform Adapters, GOD Evolution Engine, Evaluation Engine, Health Monitor, Configuration Manager, and Human Growth Engine.
+
+## Onboarding
+
+**Express Setup** provides minimal questions, safe defaults, and a ready-to-use starting ecosystem.
+
+**Custom Setup** supports optional conversation import, agent selection, capabilities, integrations, permissions, memory settings, and architecture review.
+
+Users can move from Express Setup to Custom Setup without rebuilding their ecosystem.
+
+## Platform strategy
+
+The architecture is platform-independent and hybrid. Initial architectural targets include OpenAI / ChatGPT, Microsoft Copilot Studio, Microsoft 365 Copilot and Teams, a web application, and API-based custom runtimes. Actual deployment capabilities depend on each platform's APIs, licensing, permissions, and administrative policies. The project will document these constraints rather than promise universal one-click installation.
+
+## Repository status
+
+This repository is in its **architecture and foundation phase**. The intended architecture is documented; not all subsystems have been implemented.
+
+- [Technical Architecture v0.2](docs/architecture/technical-architecture-v0.2.md)
+- [Architecture Overview](docs/architecture/overview.md)
+- [Roadmap](docs/roadmap.md)
+- [Security Policy](SECURITY.md)
+- [Contributing](CONTRIBUTING.md)
+
+## Project language
+
+All public repository content, including documentation, code comments, issues, tests, and commit messages, is maintained in English.
+
+## License
+
+No license has been selected yet. Until a license is added, standard copyright applies and reuse is not automatically granted.
