@@ -1,6 +1,6 @@
 import pytest
 
-from god_framework.models import AgentDefinition, EcosystemConfig, SetupMode
+from god_framework.models import AgentDefinition, EcosystemConfig
 from god_framework.registry import CapabilityRegistry, RegistryError
 
 
@@ -50,7 +50,7 @@ def test_ecosystem_references_must_exist(capability_factory):
         ecosystem_id="personal-ecosystem",
         owner_id="owner-one",
         workspace_id="workspace-one",
-        setup_mode=SetupMode.EXPRESS,
+        setup_mode="express",
         assistant_name="GOD",
         capability_ids=["web-search"],
         agents=[
