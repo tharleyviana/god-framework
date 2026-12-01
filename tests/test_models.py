@@ -5,7 +5,6 @@ from god_framework.models import (
     AgentDefinition,
     CapabilityDefinition,
     EcosystemConfig,
-    SetupMode,
     SourceMetadata,
 )
 
@@ -30,8 +29,8 @@ def test_express_and_custom_use_same_ecosystem_schema():
         "workspace_id": "workspace-one",
         "assistant_name": "GOD",
     }
-    express = EcosystemConfig(**base, setup_mode=SetupMode.EXPRESS)
-    custom = EcosystemConfig(**base, setup_mode=SetupMode.CUSTOM)
+    express = EcosystemConfig(**base, setup_mode="express")
+    custom = EcosystemConfig(**base, setup_mode="custom")
     assert express.schema_version == custom.schema_version == "1.0.0"
 
 
