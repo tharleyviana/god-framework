@@ -1,7 +1,5 @@
 """Versioned, provider-neutral data contracts for ecosystem configuration."""
 
-from __future__ import annotations
-
 from enum import StrEnum
 from typing import Annotated
 
@@ -56,7 +54,9 @@ class CapabilityDefinition(BaseModel):
     compatible_adapters: list[str] = Field(default_factory=list)
     required_permissions: list[str] = Field(default_factory=list)
     risk: RiskLevel = RiskLevel.LOW
-    validation_status: str = Field(default="unverified", pattern=r"^(unverified|validated|deprecated)$")
+    validation_status: str = Field(
+        default="unverified", pattern=r"^(unverified|validated|deprecated)$"
+    )
     tests: list[str] = Field(default_factory=list)
 
     @field_validator("dependencies", "compatible_adapters", "required_permissions", "tests")
@@ -78,7 +78,9 @@ class AgentDefinition(BaseModel):
     responsibilities: list[str] = Field(min_length=1)
     capability_ids: list[Identifier] = Field(default_factory=list)
     permissions: list[str] = Field(default_factory=list)
-    memory_policy: str = Field(default="workspace", pattern=r"^(none|session|workspace|user-controlled)$")
+    memory_policy: str = Field(
+        default="workspace", pattern=r"^(none|session|workspace|user-controlled)$"
+    )
     version: str = Field(default="0.1.0", pattern=r"^\d+\.\d+\.\d+$")
 
 
