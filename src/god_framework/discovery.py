@@ -9,7 +9,6 @@ import json
 import re
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
 
 from god_framework.bundles import AgentBundle, import_bundle
 from god_framework.models import CapabilityDefinition
@@ -82,12 +81,16 @@ class DiscoveryEngine:
                 raise ValueError("Bundle paths must remain inside the library directory.")
             bundle = import_bundle(bundle_path)
             if bundle.agent.id != agent_id:
-                raise ValueError(f"Catalogue id does not match bundle agent '{agent_id}'.")
+                raise ValueError(
+                    f"Catalogue id does not match bundle agent '{agent_id}'."
+                )
             self._agents[agent_id] = (bundle, _tokens(" ".join(tags)))
             for capability in bundle.capabilities:
                 existing = capabilities.get(capability.id)
                 if existing and existing.model_dump(mode="json") != capability.model_dump(mode="json"):
-                    raise ValueError(f"Conflicting definitions for capability '{capability.id}'.")
+                    raise ValueError(
+                        f"Conflicting definitions for capability '{capability.id}'."
+                    )
                 capabilities[capability.id] = capability
 
         self.registry = CapabilityRegistry(capabilities.values())
