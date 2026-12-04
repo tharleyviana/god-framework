@@ -119,7 +119,8 @@ class OllamaAdapter:
 
     def check_model_available(self) -> bool:
         """Check whether the configured model is already installed locally."""
-        return self.model in self.list_models()
+        expected = self.model if ":" in self.model else f"{self.model}:latest"
+        return expected in self.list_models()
 
     @staticmethod
     def _messages(payload: RuntimePayload) -> list[dict[str, str]]:

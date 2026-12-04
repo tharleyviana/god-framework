@@ -119,7 +119,7 @@ def test_list_models_and_model_availability_are_read_only():
         "models": [{"name": "llama3.2:latest"}, {"name": "qwen2.5:7b"}],
     })) as mocked:
         assert adapter.list_models() == ["llama3.2:latest", "qwen2.5:7b"]
-        assert adapter.check_model_available() is False
+        assert adapter.check_model_available() is True
         assert mocked.call_count == 2
         assert mocked.call_args.args[0].get_method() == "GET"
 
