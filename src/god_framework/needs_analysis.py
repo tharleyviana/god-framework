@@ -26,17 +26,26 @@ class NeedsAnalysis:
 
 _RULES = {
     "communication": (
-        ("email", "emails", "write", "writing", "reply", "respond", "inbox", "message",\n         "communication"),
+        (
+            "email", "emails", "write", "writing", "reply", "respond", "inbox",
+            "message", "communication",
+        ),
         "writing assistant email writing communication",
         "The user mentioned workplace communications.",
     ),
     "workday": (
-        ("task", "tasks", "organize", "organise", "prioritize", "prioritise",\n         "deadline", "schedule", "follow-up", "workflow", "workday"),
+        (
+            "task", "tasks", "organize", "organise", "prioritize", "prioritise",
+            "deadline", "schedule", "follow-up", "workflow", "workday",
+        ),
         "workflow coordinator task planning",
         "The user mentioned organizing work, priorities, or follow-ups.",
     ),
     "workflow-improvement": (
-        ("improve", "improvement", "bottleneck", "repetitive", "automation",\n         "automate", "blind", "inefficient", "optimize", "optimise", "process"),
+        (
+            "improve", "improvement", "bottleneck", "repetitive", "automation",
+            "automate", "blind", "inefficient", "optimize", "optimise", "process",
+        ),
         "workflow optimizer process improvement automation",
         "The user mentioned repetitive work or process improvement.",
     ),
