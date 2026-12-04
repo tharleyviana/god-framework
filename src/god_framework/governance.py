@@ -9,7 +9,7 @@ class GovernancePolicy(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     policy_id: str = Field(min_length=1, max_length=100)
-    version: str = Field(pattern=r"^\\d+\\.\\d+\\.\\d+$")
+    version: str = Field(pattern=r"^\d+\.\d+\.\d+$")
     scope: str = Field(min_length=1, max_length=40)
     instructions: str = Field(min_length=1, max_length=12000)
     mandatory: bool = True
