@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from collections.abc import Sequence
 from typing import Literal, Protocol
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -16,7 +15,7 @@ class ExecutionContextMessage(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    role: Literal["user", "assistant", "tool"] 
+    role: Literal["user", "assistant", "tool"]
     content: str = Field(max_length=20_000)
     trust: Literal["untrusted"] = "untrusted"
 
