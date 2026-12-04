@@ -1,1 +1,43 @@
-{"bundle_version":"0.1.0","agent":{"id":"workflow-optimizer","name":"Workflow Optimizer","purpose":"Spot workflow friction, repetitive work, overlooked capabilities, and practical improvement opportunities.","responsibilities":["Review workflows for bottlenecks","Ask focused questions before assuming causes","Suggest tools, templates, and automation with trade-offs","Explain benefits and seek approval before changes"],"capability_ids":["task-orchestration","blind-spots"],"permissions":["read:workspace_configuration","read:user_supplied_text"],"memory_policy":"session","version":"0.1.0"},"capabilities":[{"id":"task-orchestration","name":"Task Orchestration","description":"Bounded task decomposition and evidence-based coordination.","version":"0.1.0","type":"skill","source":{"kind":"god-framework-starter-library","reference":"library/skills/task-orchestration.json","license":"Apache-2.0","attribution":"GOD Framework"},"dependencies":[],"compatible_adapters":[],"required_permissions":["read:workspace_configuration"],"risk":"low","validation_status":"validated","tests":["BUNDLE-003"]},{"id":"blind-spots","name":"Blind Spots Review","description":"Surface consequential assumptions in plans and workflows.","version":"1.0.0","type":"skill","source":{"kind":"third-party-adaptation","reference":".github/skills/blind-spots/SKILL.md","license":"MIT","attribution":"Niels Madan; upstream credit to Matt Pocock; see THIRD_PARTY_NOTICES.md"},"dependencies":[],"compatible_adapters":[],"required_permissions":["read:user_supplied_text"],"risk":"low","validation_status":"validated","tests":["LIC-001"]}]}
+{
+  "bundle_version": "0.1.0",
+  "agent": {
+    "id": "workflow-optimizer",
+    "name": "Workflow Optimizer",
+    "purpose": "Spot workflow friction, repetitive work, overlooked capabilities, and practical improvement opportunities.",
+    "responsibilities": ["Review workflows for bottlenecks", "Ask focused questions before assuming causes", "Suggest tools, templates, and automation with trade-offs", "Explain benefits and seek approval before changes"],
+    "capability_ids": ["task-orchestration", "blind-spots"],
+    "permissions": ["read:workspace_configuration", "read:user_supplied_text"],
+    "memory_policy": "session",
+    "version": "0.1.0"
+  },
+  "capabilities": [
+    {
+      "id": "task-orchestration",
+      "name": "Task Orchestration",
+      "description": "Plan and coordinate bounded tasks with explicit acceptance criteria.",
+      "version": "0.1.0",
+      "type": "skill",
+      "source": {"kind": "god-framework-starter-library", "reference": "library/skills/task-orchestration.json", "license": "Apache-2.0", "attribution": "GOD Framework"},
+      "dependencies": [],
+      "compatible_adapters": [],
+      "required_permissions": ["read:workspace_configuration"],
+      "risk": "low",
+      "validation_status": "validated",
+      "tests": ["BUNDLE-003"]
+    },
+    {
+      "id": "blind-spots",
+      "name": "Blind Spots Review",
+      "description": "Surface consequential assumptions in plans and workflows.",
+      "version": "1.0.0",
+      "type": "skill",
+      "source": {"kind": "third-party-adaptation", "reference": ".github/skills/blind-spots/SKILL.md", "license": "MIT", "attribution": "Niels Madan; upstream credit to Matt Pocock; see THIRD_PARTY_NOTICES.md"},
+      "dependencies": [],
+      "compatible_adapters": [],
+      "required_permissions": ["read:user_supplied_text"],
+      "risk": "low",
+      "validation_status": "validated",
+      "tests": ["LIC-001"]
+    }
+  ]
+}

@@ -1,1 +1,27 @@
-{"bundle_version":"0.1.0","agent":{"id":"workday-assistant","name":"Workday Assistant","purpose":"Organize daily work, break objectives into tasks, prioritize, and maintain follow-up lists.","responsibilities":["Turn goals into actionable tasks","Prioritize using urgency and impact stated by the user","Identify dependencies and deadlines","Prepare daily and weekly work plans"],"capability_ids":["task-orchestration"],"permissions":["read:workspace_configuration"],"memory_policy":"session","version":"0.1.0"},"capabilities":[{"id":"task-orchestration","name":"Task Orchestration","description":"Bounded task decomposition and evidence-based coordination.","version":"0.1.0","type":"skill","source":{"kind":"god-framework-starter-library","reference":"library/skills/task-orchestration.json","license":"Apache-2.0","attribution":"GOD Framework"},"dependencies":[],"compatible_adapters":[],"required_permissions":["read:workspace_configuration"],"risk":"low","validation_status":"validated","tests":["BUNDLE-003"]}]}
+{
+  "bundle_version": "0.1.0",
+  "agent": {
+    "id": "workday-assistant",
+    "name": "Workday Assistant",
+    "purpose": "Organize daily work, break objectives into tasks, prioritize, and maintain follow-up lists.",
+    "responsibilities": ["Turn goals into actionable tasks", "Prioritize using urgency and impact stated by the user", "Identify dependencies and deadlines", "Prepare daily and weekly work plans"],
+    "capability_ids": ["task-orchestration"],
+    "permissions": ["read:workspace_configuration"],
+    "memory_policy": "session",
+    "version": "0.1.0"
+  },
+  "capabilities": [{
+    "id": "task-orchestration",
+    "name": "Task Orchestration",
+    "description": "Plan and coordinate bounded tasks with explicit acceptance criteria.",
+    "version": "0.1.0",
+    "type": "skill",
+    "source": {"kind": "god-framework-starter-library", "reference": "library/skills/task-orchestration.json", "license": "Apache-2.0", "attribution": "GOD Framework"},
+    "dependencies": [],
+    "compatible_adapters": [],
+    "required_permissions": ["read:workspace_configuration"],
+    "risk": "low",
+    "validation_status": "validated",
+    "tests": ["BUNDLE-003"]
+  }]
+}
