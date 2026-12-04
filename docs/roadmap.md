@@ -17,16 +17,21 @@ This roadmap describes intended phases, not promised delivery dates. A phase is 
 ## Phase 2 — Personalized Discovery
 - [x] Optional user-provided JSONL conversation importer.
 - [x] Explicit consent, include/exclude controls, bounded parsing, and untrusted-content labelling.
+- [x] Local agent and capability discovery with explainable lexical matching.
+- [x] Reuse-first strategy selection: reuse, compose, or identify a capability gap.
 - [ ] Provider-specific export normalization and conversation pattern analysis.
-- [ ] Agent recommendations and skill matching.
+- [ ] Semantic discovery and agent recommendations from analyzed conversation patterns.
 
 ## Phase 3 — Agent Generation
-- [ ] Agent builder and reusable template generation.
+- [x] Agent proposal builder from registered capabilities.
+- [x] Dependency resolution and permission derivation.
+- [x] Explicit permission approval before portable bundle finalization.
+- [ ] Agent builder UX and reusable template generation.
 - [ ] Advanced permission model and interactive user approval.
 - [ ] Configuration generation and review UX.
 
 ## Phase 4 — Activation and Runtime
-- [x] Deterministic routing primitive.
+- [x] Deterministic metadata routing primitive.
 - [ ] Single live entry point, specialist execution, and context handoff.
 - [ ] Initial production runtime adapter.
 

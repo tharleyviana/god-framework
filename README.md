@@ -58,7 +58,7 @@ This project is licensed under the [Apache License 2.0](LICENSE).
 
 ## Importable starter library (v0.1)
 
-The repository now includes a small, reusable starter catalogue:
+The repository includes a reusable starter catalogue:
 
 - Agents: Research Analyst, Writing Assistant, Workflow Coordinator.
 - Skills: Structured Research, Writing Quality, Task Orchestration, Safe Capability Intake.
@@ -73,6 +73,35 @@ print(bundle.agent.name)
 ```
 
 Export a validated bundle with `export_bundle(bundle, "my-agent.json")`. Import validates the schema and dependencies; it does not execute, activate, or deploy the agent.
+
+### Discovery and Agent Builder v0.1
+
+The local discovery engine searches the starter catalogue and registered capabilities using transparent lexical matching:
+
+```python
+from god_framework.discovery import DiscoveryEngine
+from god_framework.builder import AgentBuilder
+
+discovery = DiscoveryEngine("library")
+result = discovery.discover("research and writing a sourced report")
+
+if result.strategy != "reuse":
+    builder = AgentBuilder(discovery.registry)
+    proposal = builder.propose_from_discovery(
+        result,
+        name="Research Writing Specialist",
+        responsibilities=["Research evidence", "Draft a sourced report"],
+    )
+    # Finalize only after reviewing and approving every required permission.
+    bundle = builder.approve(
+        proposal,
+        approved_permissions=set(proposal.required_permissions),
+    )
+```
+
+Strategies are `reuse`, `compose`, and `create`. A proposal is not an active agent. Bundle finalization requires explicit permission approval; deployment and execution remain separate future runtime capabilities.
+
+See [Agent Discovery and Builder v0.1](docs/architecture/agent-discovery-builder-v0.1.md).
 
 ### Other portable primitives
 
