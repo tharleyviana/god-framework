@@ -9,8 +9,8 @@ This milestone implements a local, deterministic discovery and proposal workflow
 3. Tokenize the user's stated need and compare it with agent purpose, responsibilities, identifiers, tags, and capability names/descriptions.
 4. Rank matches with explainable term overlap. Agent purpose/responsibility matches have weight 2; explicit routing-tag matches have weight 3.
 5. Recommend one of three strategies:
-   - `reuse`: a strong existing agent match (score at least 6).
-   - `compose`: no strong agent match, but registered capabilities match.
+   - `reuse`: one strong existing agent match (score at least 9) that leads the next candidate by at least 3 points.
+   - `compose`: registered capabilities match, but no single agent is an unambiguous best match (including close or tied agent matches).
    - `create`: no useful registered match; a new capability is needed before a useful agent can be proposed.
 6. Return matched terms and explanations. The engine never installs or activates assets.
 
