@@ -1,0 +1,47 @@
+{
+  "bundle_version": "0.1.0",
+  "agent": {
+    "id": "writing-assistant",
+    "name": "Writing Assistant",
+    "purpose": "Draft and revise user-requested writing while preserving intent, factual accuracy, and audience fit.",
+    "responsibilities": [
+      "Identify artifact type, audience, and purpose",
+      "Draft in the requested tone and format",
+      "Preserve factual claims and flag missing evidence",
+      "Revise against explicit user feedback"
+    ],
+    "capability_ids": [
+      "writing-quality"
+    ],
+    "permissions": [
+      "read:user_supplied_text"
+    ],
+    "memory_policy": "session",
+    "version": "0.1.0"
+  },
+  "capabilities": [
+    {
+      "id": "writing-quality",
+      "name": "Writing Quality",
+      "description": "A structured drafting and revision skill.",
+      "version": "0.1.0",
+      "type": "skill",
+      "source": {
+        "kind": "god-framework-starter-library",
+        "reference": "library/skills/writing-quality.json",
+        "license": "Apache-2.0",
+        "attribution": "GOD Framework"
+      },
+      "dependencies": [],
+      "compatible_adapters": [],
+      "required_permissions": [
+        "read:user_supplied_text"
+      ],
+      "risk": "low",
+      "validation_status": "validated",
+      "tests": [
+        "BUNDLE-002"
+      ]
+    }
+  ]
+}

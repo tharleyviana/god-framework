@@ -1,0 +1,17 @@
+{
+  "id": "structured-research",
+  "version": "0.1.0",
+  "description": "Evidence-led research procedure.",
+  "instructions": [
+    "Define the question, scope, and decision context.",
+    "Prefer primary and current sources when appropriate.",
+    "Attach provenance to material factual claims.",
+    "Separate facts, inference, and recommendations.",
+    "Report uncertainty and unresolved gaps."
+  ],
+  "permissions": [
+    "read:provided_sources"
+  ],
+  "risk": "low",
+  "license": "Apache-2.0"
+}

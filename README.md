@@ -55,3 +55,78 @@ All public repository content, including documentation, code comments, issues, t
 ## License
 
 This project is licensed under the [Apache License 2.0](LICENSE).
+
+## Importable starter library (v0.1)
+
+The repository includes a reusable starter catalogue:
+
+- Core agents: Research Analyst, Writing Assistant, Workflow Coordinator.
+- Additional starter agents: Communication Assistant, Workday Assistant, Workflow Optimizer.
+- Skills: Structured Research, Writing Quality, Task Orchestration, Safe Capability Intake, Email Intelligence, Workflow Improvement, and Workflow Review.
+
+### GOD Starter Pack v0.1
+
+A three-agent package for everyday work is available for GitHub Copilot-compatible environments: Communication Assistant, Workday Assistant, and Workflow Optimizer. It includes native `.github/agents/*.agent.md` and `.github/skills/*/SKILL.md` files plus portable GOD JSON bundles. See [installation instructions](docs/starter-pack/INSTALL.md). Build locally with `python scripts/build_starter_pack.py`; GitHub Actions publishes the ZIP as a workflow artifact. Copilot skill support and agent selection vary by host. This package does not connect Copilot to a hosted GOD runtime or Agent Lake.
+
+The first-pass needs analyzer maps explicit phrases to candidate agents; it is deterministic, not semantic AI. Recommendations require user review and do not grant permissions or activate agents. See [User Needs Analysis v0.1](docs/architecture/user-needs-analysis-v0.1.md) and [Third-Party Notices](THIRD_PARTY_NOTICES.md).
+
+Each file in `library/agents/` is a self-contained JSON bundle containing an agent and its required capability definitions. Validate and load a bundle with:
+
+```python
+from god_framework.bundles import import_bundle
+
+bundle = import_bundle("library/agents/research-analyst.json")
+print(bundle.agent.name)
+```
+
+Export a validated bundle with `export_bundle(bundle, "my-agent.json")`. Import validates the schema and dependencies; it does not execute, activate, or deploy the agent.
+
+### Discovery and Agent Builder v0.1
+
+The local discovery engine searches the starter catalogue and registered capabilities using transparent lexical matching:
+
+```python
+from god_framework.discovery import DiscoveryEngine
+from god_framework.builder import AgentBuilder
+
+discovery = DiscoveryEngine("library")
+result = discovery.discover("research and writing a sourced report")
+
+if result.strategy != "reuse":
+    builder = AgentBuilder(discovery.registry)
+    proposal = builder.propose_from_discovery(
+        result,
+        name="Research Writing Specialist",
+        responsibilities=["Research evidence", "Draft a sourced report"],
+    )
+    # Finalize only after reviewing and approving every required permission.
+    bundle = builder.approve(
+        proposal,
+        approved_permissions=set(proposal.required_permissions),
+    )
+```
+
+Strategies are `reuse`, `compose`, and `create`. A proposal is not an active agent. Bundle finalization requires explicit permission approval; deployment and execution remain separate future runtime capabilities.
+
+See [Agent Discovery and Builder v0.1](docs/architecture/agent-discovery-builder-v0.1.md).
+
+### Activation and Runtime Layer v0.1
+
+The runtime core connects local discovery to an explicitly supplied adapter. It checks that a single specialist is a clear match, verifies permission approval and capability validation, enforces adapter compatibility, and returns structured execution evidence. Ambiguous matches and capability gaps safely abstain for review.
+
+The core includes a local Ollama adapter using the official non-streaming chat API. It defaults to loopback, requires explicit opt-in for remote endpoints, and never downloads models or starts the Ollama service. The adapter is tested with mocked HTTP responses; a real local Ollama integration still requires Ollama and a model installed on the operator's machine. See [Ollama Runtime Adapter](docs/architecture/ollama-runtime-v0.1.md).
+
+### Other portable primitives
+
+- `route_by_tags(...)`: deterministic metadata-based routing; ties and missing matches abstain.
+- `import_jsonl(..., consent=True)`: explicit, bounded import of user-provided conversation exports, with include/exclude controls and untrusted-content labels.
+- `prepare_deployment(...)`: creates an adapter-neutral manifest only after explicit permission approval. Its status remains `prepared_not_deployed`.
+
+See [Importable Library v0.1](docs/architecture/importable-library-v0.1.md) for scope and limitations. These are foundation primitives, not a production runtime or one-click platform installer.
+
+
+### Global governance — Never Unlearn v1.0
+
+GOD Core includes the Golden Rule — Never Unlearn as a mandatory, global governance policy. It is injected into every execution payload by the core and included in the Ollama system message. Downloading the framework includes this policy by default; it is not an optional skill that individual agents or users need to enable.
+
+The rule preserves valid knowledge and provenance, applies corrections without erasing history, distinguishes evidence from assumptions, prevents silent regression, and requires read-back evidence before claiming persistence. It does not itself provide automatic memory capture, a database, or cross-session persistence; those require an authorized storage and retrieval implementation. See [Never Unlearn v1.0](docs/architecture/never-unlearn-v1.0.md).

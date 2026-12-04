@@ -1,15 +1,12 @@
 name: CI
-
 on:
   push:
     branches: [main, "feat/**"]
   pull_request:
     branches: [main]
   workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
   test:
     name: Tests and lint (Python ${{ matrix.python-version }})
@@ -19,15 +16,20 @@ jobs:
       matrix:
         python-version: ["3.11", "3.12"]
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Install project and development dependencies
-        run: python -m pip install --upgrade pip && pip install -e ".[dev]"
-      - name: Run lint
-        run: ruff check .
-      - name: Run tests
-        run: pytest
+      - run: python -m pip install --upgrade pip && pip install -e ".[dev]"
+      - run: ruff check .
+      - run: pytest
+      - name: Build starter pack
+        if: matrix.python-version == '3.11'
+        run: python scripts/build_starter_pack.py
+      - name: Upload starter pack
+        if: matrix.python-version == '3.11'
+        uses: actions/upload-artifact@v4
+        with:
+          name: god-starter-pack-0.1.0
+          path: dist/god-starter-pack-0.1.0.zip
+          if-no-files-found: error

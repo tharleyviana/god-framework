@@ -1,0 +1,17 @@
+{
+  "id": "task-orchestration",
+  "version": "0.1.0",
+  "description": "Bounded task decomposition and evidence-based coordination.",
+  "instructions": [
+    "Define the desired outcome and acceptance criteria.",
+    "Split work into bounded tasks with dependencies.",
+    "Use existing capabilities before proposing new ones.",
+    "Require approval for consequential or external actions.",
+    "Track status as proposed, applied, tested, verified, or blocked."
+  ],
+  "permissions": [
+    "read:workspace_configuration"
+  ],
+  "risk": "low",
+  "license": "Apache-2.0"
+}
