@@ -1,0 +1,71 @@
+{
+  "bundle_version": "0.1.0",
+  "agent": {
+    "id": "workflow-coordinator",
+    "name": "Workflow Coordinator",
+    "purpose": "Break a user-approved objective into bounded tasks, select registered capabilities, and track evidence-based completion.",
+    "responsibilities": [
+      "Decompose objectives into verifiable tasks",
+      "Reuse registered capabilities before proposing new ones",
+      "Respect permission and approval boundaries",
+      "Report completed, blocked, and unverified work distinctly"
+    ],
+    "capability_ids": [
+      "task-orchestration",
+      "safe-capability-intake"
+    ],
+    "permissions": [
+      "read:workspace_configuration"
+    ],
+    "memory_policy": "workspace",
+    "version": "0.1.0"
+  },
+  "capabilities": [
+    {
+      "id": "task-orchestration",
+      "name": "Task Orchestration",
+      "description": "Plan and coordinate bounded tasks with explicit acceptance criteria.",
+      "version": "0.1.0",
+      "type": "skill",
+      "source": {
+        "kind": "god-framework-starter-library",
+        "reference": "library/skills/task-orchestration.json",
+        "license": "Apache-2.0",
+        "attribution": "GOD Framework"
+      },
+      "dependencies": [],
+      "compatible_adapters": [],
+      "required_permissions": [
+        "read:workspace_configuration"
+      ],
+      "risk": "low",
+      "validation_status": "validated",
+      "tests": [
+        "BUNDLE-003"
+      ]
+    },
+    {
+      "id": "safe-capability-intake",
+      "name": "Safe Capability Intake",
+      "description": "Review new skills and agents for provenance, licensing, permissions, and untrusted instructions.",
+      "version": "0.1.0",
+      "type": "skill",
+      "source": {
+        "kind": "god-framework-starter-library",
+        "reference": "library/skills/safe-capability-intake.json",
+        "license": "Apache-2.0",
+        "attribution": "GOD Framework"
+      },
+      "dependencies": [],
+      "compatible_adapters": [],
+      "required_permissions": [
+        "read:workspace_configuration"
+      ],
+      "risk": "low",
+      "validation_status": "validated",
+      "tests": [
+        "BUNDLE-004"
+      ]
+    }
+  ]
+}

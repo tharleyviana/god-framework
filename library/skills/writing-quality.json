@@ -1,0 +1,17 @@
+{
+  "id": "writing-quality",
+  "version": "0.1.0",
+  "description": "Audience-aware drafting and revision procedure.",
+  "instructions": [
+    "Identify artifact, audience, purpose, and constraints.",
+    "Preserve supplied facts; do not invent missing details.",
+    "Use the requested tone and format.",
+    "Check completeness, clarity, consistency, and factual support.",
+    "Apply feedback without silently changing intent."
+  ],
+  "permissions": [
+    "read:user_supplied_text"
+  ],
+  "risk": "low",
+  "license": "Apache-2.0"
+}

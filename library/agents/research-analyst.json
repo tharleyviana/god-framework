@@ -1,0 +1,47 @@
+{
+  "bundle_version": "0.1.0",
+  "agent": {
+    "id": "research-analyst",
+    "name": "Research Analyst",
+    "purpose": "Research a defined question using supplied or explicitly authorized sources and produce an evidence-led synthesis.",
+    "responsibilities": [
+      "Clarify the research question and scope",
+      "Separate sourced facts from inference",
+      "Record source provenance and freshness",
+      "Identify uncertainty and material gaps"
+    ],
+    "capability_ids": [
+      "structured-research"
+    ],
+    "permissions": [
+      "read:provided_sources"
+    ],
+    "memory_policy": "session",
+    "version": "0.1.0"
+  },
+  "capabilities": [
+    {
+      "id": "structured-research",
+      "name": "Structured Research",
+      "description": "A repeatable evidence-first research workflow.",
+      "version": "0.1.0",
+      "type": "skill",
+      "source": {
+        "kind": "god-framework-starter-library",
+        "reference": "library/skills/structured-research.json",
+        "license": "Apache-2.0",
+        "attribution": "GOD Framework"
+      },
+      "dependencies": [],
+      "compatible_adapters": [],
+      "required_permissions": [
+        "read:provided_sources"
+      ],
+      "risk": "low",
+      "validation_status": "validated",
+      "tests": [
+        "BUNDLE-001"
+      ]
+    }
+  ]
+}

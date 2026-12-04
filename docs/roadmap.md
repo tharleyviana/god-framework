@@ -3,59 +3,41 @@
 This roadmap describes intended phases, not promised delivery dates. A phase is complete only when its acceptance criteria and tests are satisfied.
 
 ## Phase 0 — Foundation
-- [x] Public repository created.
-- [x] Initial architecture specification.
-- [x] Initial security and contribution policies.
-- [x] Select and add project license (Apache-2.0).
-- [x] Define initial portable schemas (capabilities, agents, and ecosystem configuration).
-- [x] Add automated schema validation, tests, linting, and Continuous Integration (CI).
+- [x] Public repository, architecture, security and contribution policies.
+- [x] Portable schemas, automated validation, tests, linting and Continuous Integration (CI).
 
 ## Phase 1 — Portable Ecosystem Foundation
-- User configuration model.
-- Workspace definition.
-- Agent specification.
-- Capability registry.
-- Configuration export and import.
-- Validation tests.
+- [x] User/workspace configuration and agent/capability schemas.
+- [x] Starter agent and skill catalogue with importable JSON bundles.
+- [x] Bundle schema validation, dependency validation, and JSON export.
+- [x] Deterministic metadata-based routing with safe abstention.
+- [x] Adapter-neutral deployment manifest with explicit permission approval.
+- [ ] Persistent workspace storage and configuration migration tooling.
 
 ## Phase 2 — Personalized Discovery
-- Conversation importer.
-- Privacy controls.
-- Conversation normalization.
-- Usage pattern analysis.
-- Agent recommendations.
-- Skill matching.
+- [x] Optional user-provided JSONL conversation importer.
+- [x] Explicit consent, include/exclude controls, bounded parsing, and untrusted-content labelling.
+- [ ] Provider-specific export normalization and conversation pattern analysis.
+- [ ] Agent recommendations and skill matching.
 
 ## Phase 3 — Agent Generation
-- Agent builder.
-- Reusable templates.
-- Permission model.
-- Configuration generation.
-- User approval.
+- [ ] Agent builder and reusable template generation.
+- [ ] Advanced permission model and interactive user approval.
+- [ ] Configuration generation and review UX.
 
 ## Phase 4 — Activation and Runtime
-- Single entry point.
-- Automatic routing.
-- Context preservation.
-- Initial runtime integration.
-- Platform adapter interface.
+- [x] Deterministic routing primitive.
+- [ ] Single live entry point, specialist execution, and context handoff.
+- [ ] Initial production runtime adapter.
 
 ## Phase 5 — Platform Expansion
-- OpenAI adapter.
-- Microsoft adapter.
-- Web application.
-- Custom runtime.
+- [ ] OpenAI adapter.
+- [ ] Microsoft adapter.
+- [ ] Web application and custom runtime.
 
 ## Phase 6 — Evolution and Human Growth
-- Evaluation engine.
-- GOD Evolution Engine.
-- Health monitoring.
-- Backup and recovery.
-- Human Growth Engine.
+- [ ] Evaluation engine, controlled evolution, health monitoring, backup and recovery.
+- [ ] Human Growth Engine.
 
 ## Phase 7 — Enterprise Readiness
-- Tenant isolation.
-- Administrative controls.
-- Audit logging.
-- Enterprise deployment.
-- White-label support.
+- [ ] Tenant isolation, administrative controls, audit logging and enterprise deployment.
