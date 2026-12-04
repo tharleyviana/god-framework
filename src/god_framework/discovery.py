@@ -87,7 +87,11 @@ class DiscoveryEngine:
             self._agents[agent_id] = (bundle, _tokens(" ".join(tags)))
             for capability in bundle.capabilities:
                 existing = capabilities.get(capability.id)
-                if existing and existing.model_dump(mode="json") != capability.model_dump(mode="json"):
+                if (
+                    existing
+                    and existing.model_dump(mode="json")
+                    != capability.model_dump(mode="json")
+                ):
                     raise ValueError(
                         f"Conflicting definitions for capability '{capability.id}'."
                     )
@@ -163,7 +167,8 @@ class DiscoveryEngine:
             selected_agent_id = None
             explanation = (
                 "No sufficiently relevant agent or registered capability was found.",
-                "A new capability may be needed; discovery does not create or import one automatically.",
+                ("A new capability may be needed; discovery does not create or import "
+                 "one automatically."),
             )
 
         return DiscoveryResult(

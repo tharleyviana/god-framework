@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
-from typing import Iterable
+from collections.abc import Iterable
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -93,7 +93,8 @@ class AgentBuilder:
         """Compose from the discovery engine's recommended registered skills."""
         if discovery.strategy == "reuse" and discovery.selected_agent_id:
             raise ValueError(
-                f"Discovery recommends reusing '{discovery.selected_agent_id}', not creating a duplicate."
+                f"Discovery recommends reusing '{discovery.selected_agent_id}', "
+                "not creating a duplicate."
             )
         if not discovery.recommended_capability_ids:
             raise ValueError("Discovery found no registered capabilities to compose.")
