@@ -47,7 +47,7 @@ def test_user_can_select_only_an_existing_lake_bundle():
     assert [item.agent_id for item in ecosystem.list_selected(lake)] == [
         "research-analyst"
     ]
-    assert len(lake.entries) == 3
+    assert len(lake.entries) == 6
 
 
 def test_unknown_agent_cannot_be_added_to_user_ecosystem():

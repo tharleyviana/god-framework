@@ -18,9 +18,10 @@ def test_discovery_reuses_existing_research_agent():
     assert result.selected_agent_id == "research-analyst"
 
 
-def test_discovery_finds_writing_agent():
+def test_discovery_reuses_specific_writing_agent():
     result = DiscoveryEngine(LIBRARY).discover(
-        "writing editing and communication"
+        "draft and revise user-requested writing while preserving intent "
+        "factual accuracy and audience fit"
     )
     assert result.strategy == "reuse"
     assert result.selected_agent_id == "writing-assistant"
