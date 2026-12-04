@@ -141,7 +141,7 @@ class DiscoveryEngine:
                 if resolved.id not in recommended_ids:
                     recommended_ids.append(resolved.id)
 
-        if best_agent and best_agent.score >= 6:
+        if best_agent and best_agent.score >= 9:
             strategy = "reuse"
             selected_agent_id = best_agent.item_id
             explanation = (
