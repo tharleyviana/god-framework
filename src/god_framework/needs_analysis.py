@@ -26,17 +26,17 @@ class NeedsAnalysis:
 
 _RULES = {
     "communication": (
-        ("email", "emails", "write", "writing", "reply", "respond", "inbox", "message", "communication"),
+        ("email", "emails", "write", "writing", "reply", "respond", "inbox", "message",\n         "communication"),
         "writing assistant email writing communication",
         "The user mentioned workplace communications.",
     ),
     "workday": (
-        ("task", "tasks", "organize", "organise", "prioritize", "prioritise", "deadline", "schedule", "follow-up", "workflow", "workday"),
+        ("task", "tasks", "organize", "organise", "prioritize", "prioritise",\n         "deadline", "schedule", "follow-up", "workflow", "workday"),
         "workflow coordinator task planning",
         "The user mentioned organizing work, priorities, or follow-ups.",
     ),
     "workflow-improvement": (
-        ("improve", "improvement", "bottleneck", "repetitive", "automation", "automate", "blind", "inefficient", "optimize", "optimise", "process"),
+        ("improve", "improvement", "bottleneck", "repetitive", "automation",\n         "automate", "blind", "inefficient", "optimize", "optimise", "process"),
         "workflow optimizer process improvement automation",
         "The user mentioned repetitive work or process improvement.",
     ),
@@ -80,7 +80,7 @@ def analyze_user_needs(
     )
     reasons = tuple(signal.rationale for signal in signals)
     if not reasons:
-        reasons = ("No predefined need pattern matched; recommendations use catalogue search only.",)
+        reasons = (\n            "No predefined need pattern matched; recommendations use catalogue search only.",\n        )
 
     explanation = reasons + (
         "Recommendations require user review; they do not grant permissions or activate agents.",
