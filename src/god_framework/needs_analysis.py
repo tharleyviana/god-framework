@@ -80,7 +80,7 @@ def analyze_user_needs(
     )
     reasons = tuple(signal.rationale for signal in signals)
     if not reasons:
-        reasons = (\n            "No predefined need pattern matched; recommendations use catalogue search only.",\n        )
+        reasons = ("No predefined need pattern matched.",)
 
     explanation = reasons + (
         "Recommendations require user review; they do not grant permissions or activate agents.",
