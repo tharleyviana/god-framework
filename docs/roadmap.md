@@ -35,7 +35,9 @@ This roadmap describes intended phases, not promised delivery dates. A phase is 
 - [x] Provider-neutral runtime orchestration, permission gates, compatibility checks, and audit events.
 - [x] Stub-adapter integration tests for the execution boundary.
 - [ ] Single live entry point, persistent context handoff, and user-facing activation.
-- [ ] Initial production runtime adapter (provider selection and credentials required).
+- [x] Initial local runtime adapter for Ollama, with explicit endpoint policy and mocked HTTP tests.
+- [ ] Live Ollama integration test on a machine with Ollama and a model installed.
+- [ ] User-facing activation and runtime configuration.
 
 ## Phase 5 — Platform Expansion
 - [ ] OpenAI adapter.

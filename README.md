@@ -107,7 +107,7 @@ See [Agent Discovery and Builder v0.1](docs/architecture/agent-discovery-builder
 
 The runtime core connects local discovery to an explicitly supplied adapter. It checks that a single specialist is a clear match, verifies permission approval and capability validation, enforces adapter compatibility, and returns structured execution evidence. Ambiguous matches and capability gaps safely abstain for review.
 
-The core currently ships with an adapter contract and stub-based tests, not a production provider integration. No model call, tool execution, or deployment is implied. See [Activation and Runtime Layer](docs/architecture/activation-runtime-v0.1.md).
+The core includes a local Ollama adapter using the official non-streaming chat API. It defaults to loopback, requires explicit opt-in for remote endpoints, and never downloads models or starts the Ollama service. The adapter is tested with mocked HTTP responses; a real local Ollama integration still requires Ollama and a model installed on the operator's machine. See [Ollama Runtime Adapter](docs/architecture/ollama-runtime-v0.1.md).
 
 ### Other portable primitives
 
