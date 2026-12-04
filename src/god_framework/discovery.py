@@ -148,7 +148,16 @@ class DiscoveryEngine:
                 if resolved.id not in recommended_ids:
                     recommended_ids.append(resolved.id)
 
-        if best_agent and best_agent.score >= 9:
+        second_agent = agent_matches[1] if len(agent_matches) > 1 else None
+        unambiguous_best = (
+            best_agent is not None
+            and best_agent.score >= 9
+            and (
+                second_agent is None
+                or best_agent.score - second_agent.score >= 3
+            )
+        )
+        if unambiguous_best and best_agent:
             strategy = "reuse"
             selected_agent_id = best_agent.item_id
             explanation = (
@@ -159,7 +168,7 @@ class DiscoveryEngine:
             strategy = "compose"
             selected_agent_id = None
             explanation = (
-                "No existing agent is a sufficiently strong match.",
+                "No single existing agent is an unambiguous match.",
                 "Compose a proposed agent from the matching registered capabilities.",
             )
         else:
