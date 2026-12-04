@@ -6,6 +6,22 @@ GOD Framework helps individuals and organizations create, operate, personalize, 
 
 > One simple entry point. A personalized ecosystem. Multiple capabilities. Continuous controlled evolution. A more capable user.
 
+## Start GOD with your AI
+
+**The simplest way to begin is to give your AI assistant the repository name:**
+
+`tharleyviana/god-framework`
+
+Or paste this URL: [https://github.com/tharleyviana/god-framework](https://github.com/tharleyviana/god-framework).
+
+Then say:
+
+> Read the GOD Framework repository, follow `AI-INSTALL.md`, and guide me through installing and configuring the parts that are currently implemented for my AI platform. Start by inspecting the repository and identifying what my environment can actually support.
+
+The repository includes a dedicated [AI installation entry point](AI-INSTALL.md) and [repository-wide AI agent instructions](AGENTS.md). The AI should inspect the current project, explain the simplest compatible setup, perform supported steps when its tools allow, request approval for sensitive actions, and verify the result.
+
+**Important:** providing a repository name does not itself grant an AI assistant repository access, terminal access, file-system access, or permission to install software. Chat-only assistants may guide you but cannot necessarily modify your environment. Actual installation depends on the AI host, available tools, permissions, and the components currently implemented. See [AI-Guided Installation](docs/AI_GUIDED_INSTALLATION.md).
+
 ## Product direction
 
 - **Individuals:** personal AI ecosystems adapted to real needs.
