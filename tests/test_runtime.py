@@ -153,3 +153,20 @@ def test_runtime_rejects_empty_adapter_identifier():
 
     with pytest.raises(ValueError, match="adapter_id"):
         RuntimeEngine(DiscoveryEngine(LIBRARY), InvalidAdapter())
+
+
+def test_never_unlearn_is_injected_as_mandatory_global_policy_for_every_execution():
+    from god_framework.governance import NEVER_UNLEARN_POLICY
+
+    adapter = StubAdapter()
+    engine = RuntimeEngine(DiscoveryEngine(LIBRARY), adapter)
+    result = engine.execute(request(
+        "research and analysis using reliable sources",
+        {"read:provided_sources"},
+    ))
+    assert result.status == "completed"
+    policies = adapter.calls[0].governance_policies
+    assert policies == [NEVER_UNLEARN_POLICY]
+    assert policies[0].policy_id == "golden-rule-never-unlearn"
+    assert policies[0].scope == "global"
+    assert policies[0].mandatory is True

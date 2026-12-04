@@ -36,3 +36,8 @@ The default endpoint is `http://127.0.0.1:11434`. Remote endpoints are rejected 
 Automated tests mock the HTTP transport and cover request shape, response parsing, endpoint validation, remote opt-in, timeout, response size, model listing, network failures, and untrusted context. These tests prove adapter behavior against controlled fixtures, not connectivity to a live Ollama service.
 
 A live integration check remains NOT RUN until an operator machine with Ollama and the selected model is available.
+
+
+## Global Never Unlearn policy
+
+The adapter includes all mandatory governance policies supplied by GOD Core in the system message. The built-in Golden Rule — Never Unlearn policy is therefore active for every agent executed through this runtime. It is not configured per agent and cannot be omitted by an imported agent bundle. This is prompt-level policy enforcement, not persistent-memory functionality or a guarantee against model non-compliance.

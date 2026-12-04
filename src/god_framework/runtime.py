@@ -8,6 +8,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from god_framework.bundles import AgentBundle
 from god_framework.discovery import DiscoveryEngine
+from god_framework.governance import GovernancePolicy, NEVER_UNLEARN_POLICY
 
 
 class ExecutionContextMessage(BaseModel):
@@ -40,6 +41,7 @@ class RuntimePayload(BaseModel):
     request: ExecutionRequest
     bundle: AgentBundle
     adapter_id: str
+    governance_policies: list[GovernancePolicy] = Field(default_factory=list)
 
 
 class RuntimeAdapter(Protocol):
@@ -94,7 +96,8 @@ class RuntimeEngine:
     """Connect discovery, permission checks, adapter compatibility, and execution.
 
     The engine does not call an LLM or provider API itself. A registered adapter
-    owns provider-specific execution. No adapter is selected implicitly.
+    owns provider-specific execution. No adapter is selected implicitly. Every
+    adapter must enforce the mandatory governance policies supplied in payload.
     """
 
     def __init__(self, discovery: DiscoveryEngine, adapter: RuntimeAdapter) -> None:
@@ -216,6 +219,7 @@ class RuntimeEngine:
             request=request,
             bundle=bundle,
             adapter_id=self.adapter_id,
+            governance_policies=[NEVER_UNLEARN_POLICY],
         )
         events.append(ExecutionEvent(
             stage="execution_started",

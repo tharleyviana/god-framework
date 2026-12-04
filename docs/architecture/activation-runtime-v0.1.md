@@ -45,3 +45,10 @@ Not implemented:
 - Deployment, credentials management, or user-facing activation UI.
 
 The runtime is an executable orchestration core with a test adapter, not yet a live AI assistant.
+
+
+## Mandatory global governance
+
+Every payload dispatched by `RuntimeEngine` includes the immutable `golden-rule-never-unlearn` policy (v1.0.0, scope GLOBAL, mandatory). Runtime adapters are contractually required to enforce every mandatory policy. This policy is supplied by GOD Core, not by the selected agent bundle, so an individual agent cannot omit it. The Ollama adapter adds it to the system message.
+
+This enforces the rule at the execution-instruction boundary. It does not create persistent memory or guarantee that model outputs obey instructions. Durable preservation still requires an authorized storage/retrieval implementation, provenance, versioning, read-back, and regression tests.

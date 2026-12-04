@@ -13,6 +13,7 @@ This roadmap describes intended phases, not promised delivery dates. A phase is 
 - [x] Deterministic metadata-based routing with safe abstention.
 - [x] Adapter-neutral deployment manifest with explicit permission approval.
 - [ ] Persistent workspace storage and configuration migration tooling.
+- [ ] Persistent Never Unlearn memory lifecycle: capture, provenance, supersession, retrieval, read-back, backup and restore.
 
 ## Phase 2 — Personalized Discovery
 - [x] Optional user-provided JSONL conversation importer.
@@ -33,6 +34,7 @@ This roadmap describes intended phases, not promised delivery dates. A phase is 
 ## Phase 4 — Activation and Runtime
 - [x] Deterministic metadata routing primitive.
 - [x] Provider-neutral runtime orchestration, permission gates, compatibility checks, and audit events.
+- [x] Mandatory global Never Unlearn governance policy injected by GOD Core into every runtime payload.
 - [x] Stub-adapter integration tests for the execution boundary.
 - [ ] Single live entry point, persistent context handoff, and user-facing activation.
 - [x] Initial local runtime adapter for Ollama, with explicit endpoint policy and mocked HTTP tests.

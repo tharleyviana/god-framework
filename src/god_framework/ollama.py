@@ -137,6 +137,16 @@ class OllamaAdapter:
             "Do not claim to have used tools, accessed files, or performed external actions "
             "unless those capabilities were actually provided and executed."
         )
+        mandatory_policies = [
+            f"[{policy.policy_id} v{policy.version} — {policy.scope} — mandatory]\\n"
+            f"{policy.instructions}"
+            for policy in payload.governance_policies
+            if policy.mandatory
+        ]
+        if mandatory_policies:
+            system_content += "\\n\\nGOD CORE MANDATORY GOVERNANCE POLICIES:\\n" + "\\n\\n".join(
+                mandatory_policies
+            )
         messages = [{"role": "system", "content": system_content}]
         for item in payload.request.context:
             # Ollama's chat API supports tool messages, but this core does not

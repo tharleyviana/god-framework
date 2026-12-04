@@ -116,3 +116,10 @@ The core includes a local Ollama adapter using the official non-streaming chat A
 - `prepare_deployment(...)`: creates an adapter-neutral manifest only after explicit permission approval. Its status remains `prepared_not_deployed`.
 
 See [Importable Library v0.1](docs/architecture/importable-library-v0.1.md) for scope and limitations. These are foundation primitives, not a production runtime or one-click platform installer.
+
+
+### Global governance — Never Unlearn v1.0
+
+GOD Core includes the Golden Rule — Never Unlearn as a mandatory, global governance policy. It is injected into every execution payload by the core and included in the Ollama system message. Downloading the framework includes this policy by default; it is not an optional skill that individual agents or users need to enable.
+
+The rule preserves valid knowledge and provenance, applies corrections without erasing history, distinguishes evidence from assumptions, prevents silent regression, and requires read-back evidence before claiming persistence. It does not itself provide automatic memory capture, a database, or cross-session persistence; those require an authorized storage and retrieval implementation. See [Never Unlearn v1.0](docs/architecture/never-unlearn-v1.0.md).

@@ -171,3 +171,17 @@ def test_adapter_uses_configured_timeout():
     })) as mocked:
         adapter.execute(runtime_payload(adapter))
     assert mocked.call_args.kwargs["timeout"] == 12.5
+
+
+def test_ollama_injects_never_unlearn_policy_into_system_message():
+    from god_framework.governance import NEVER_UNLEARN_POLICY
+
+    adapter = OllamaAdapter()
+    payload = runtime_payload(adapter).model_copy(update={
+        "governance_policies": [NEVER_UNLEARN_POLICY],
+    })
+    system = adapter._messages(payload)[0]["content"]
+    assert "GOLDEN RULE — NEVER UNLEARN" in system
+    assert "SUPERSEDED or INVALIDATED" in system
+    assert "Never claim persistence without evidence" in system
+    assert "global — mandatory" in system
