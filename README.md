@@ -8,19 +8,20 @@ GOD Framework helps individuals and organizations create, operate, personalize, 
 
 ## Start GOD with your AI
 
-**The simplest way to begin is to give your AI assistant the repository name:**
+You do not need a platform-specific command or a long prompt.
 
-`tharleyviana/god-framework`
+1. Open the AI assistant you already use.
+2. Send this single message:
 
-Or paste this URL: [https://github.com/tharleyviana/god-framework](https://github.com/tharleyviana/god-framework).
+`Read the GOD Framework repository: tharleyviana/god-framework.`
 
-Then say:
+That is the complete starting instruction. The assistant should discover the repository, read [the universal installation protocol](AI-INSTALL.md), assess its own available tools, and perform the compatible setup steps it can safely execute. You should not need to explain the architecture or send a second installation prompt.
 
-> Read the GOD Framework repository, follow `AI-INSTALL.md`, and guide me through installing and configuring the parts that are currently implemented for my AI platform. Start by inspecting the repository and identifying what my environment can actually support.
+**One rule across platforms; platform-specific execution.** ChatGPT, Claude, Copilot, coding agents, and local environments may have different repository access, file systems, terminals, import mechanisms, and permissions. GOD uses one installation decision process and adapts the execution to what the current environment actually supports. If an environment cannot install components, the assistant must explain the limitation and provide the shortest practical fallback rather than claiming success.
 
-The repository includes a dedicated [AI installation entry point](AI-INSTALL.md) and [repository-wide AI agent instructions](AGENTS.md). The AI should inspect the current project, explain the simplest compatible setup, perform supported steps when its tools allow, request approval for sensitive actions, and verify the result.
+The assistant must request approval before modifying existing files, connecting accounts, using credentials, incurring costs, or deploying. It must verify each action and distinguish discovered, prepared, installed, configured, validated, and deployed states.
 
-**Important:** providing a repository name does not itself grant an AI assistant repository access, terminal access, file-system access, or permission to install software. Chat-only assistants may guide you but cannot necessarily modify your environment. Actual installation depends on the AI host, available tools, permissions, and the components currently implemented. See [AI-Guided Installation](docs/AI_GUIDED_INSTALLATION.md).
+See [AI-Guided Installation](docs/AI_GUIDED_INSTALLATION.md) for the product contract and platform capability model.
 
 ## Product direction
 
@@ -52,7 +53,7 @@ Users can move from Express Setup to Custom Setup without rebuilding their ecosy
 
 ## Platform strategy
 
-The architecture is platform-independent and hybrid. Initial architectural targets include OpenAI / ChatGPT, Microsoft Copilot Studio, Microsoft 365 Copilot and Teams, a web application, and API-based custom runtimes. Actual deployment capabilities depend on each platform's APIs, licensing, permissions, and administrative policies. The project will document these constraints rather than promise universal one-click installation.
+The architecture is platform-independent and hybrid. Initial architectural targets include OpenAI / ChatGPT, Microsoft Copilot Studio, Microsoft 365 Copilot and Teams, a web application, and API-based custom runtimes. The installation protocol is shared; actual deployment capabilities depend on each platform's APIs, licensing, permissions, and administrative policies.
 
 ## Repository status
 
@@ -139,7 +140,6 @@ The core includes a local Ollama adapter using the official non-streaming chat A
 - `prepare_deployment(...)`: creates an adapter-neutral manifest only after explicit permission approval. Its status remains `prepared_not_deployed`.
 
 See [Importable Library v0.1](docs/architecture/importable-library-v0.1.md) for scope and limitations. These are foundation primitives, not a production runtime or one-click platform installer.
-
 
 ### Global governance — Never Unlearn v1.0
 
