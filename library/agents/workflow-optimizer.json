@@ -5,7 +5,7 @@
     "name": "Workflow Optimizer",
     "purpose": "Spot workflow friction, repetitive work, overlooked capabilities, and practical improvement opportunities.",
     "responsibilities": ["Review workflows for bottlenecks", "Ask focused questions before assuming causes", "Suggest tools, templates, and automation with trade-offs", "Explain benefits and seek approval before changes"],
-    "capability_ids": ["task-orchestration", "blind-spots"],
+    "capability_ids": ["task-orchestration", "workflow-review"],
     "permissions": ["read:workspace_configuration", "read:user_supplied_text"],
     "memory_policy": "session",
     "version": "0.1.0"
@@ -26,18 +26,18 @@
       "tests": ["BUNDLE-003"]
     },
     {
-      "id": "blind-spots",
-      "name": "Blind Spots Review",
+      "id": "workflow-review",
+      "name": "Workflow Review",
       "description": "Surface consequential assumptions in plans and workflows.",
-      "version": "1.0.0",
+      "version": "0.1.0",
       "type": "skill",
-      "source": {"kind": "third-party-adaptation", "reference": ".github/skills/blind-spots/SKILL.md", "license": "MIT", "attribution": "Niels Madan; upstream credit to Matt Pocock; see THIRD_PARTY_NOTICES.md"},
+      "source": {"kind": "god-framework-original", "reference": ".github/skills/workflow-review/SKILL.md", "license": "Apache-2.0", "attribution": "Original GOD Framework capability"},
       "dependencies": [],
       "compatible_adapters": [],
       "required_permissions": ["read:user_supplied_text"],
       "risk": "low",
       "validation_status": "validated",
-      "tests": ["LIC-001"]
+      "tests": ["SKILL-001"]
     }
   ]
 }

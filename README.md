@@ -62,7 +62,7 @@ The repository includes a reusable starter catalogue:
 
 - Core agents: Research Analyst, Writing Assistant, Workflow Coordinator.
 - Additional starter agents: Communication Assistant, Workday Assistant, Workflow Optimizer.
-- Skills: Structured Research, Writing Quality, Task Orchestration, Safe Capability Intake, Email Intelligence, Workflow Improvement, and Blind Spots Review.
+- Skills: Structured Research, Writing Quality, Task Orchestration, Safe Capability Intake, Email Intelligence, Workflow Improvement, and Workflow Review.
 
 ### GOD Starter Pack v0.1
 

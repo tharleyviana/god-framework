@@ -1,6 +1,6 @@
 # GOD Starter Pack v0.1.0
 
-Contains three agents: Communication Assistant, Workday Assistant, Workflow Optimizer; and email-intelligence, workflow-improvement, and blind-spots skills.
+Contains three agents: Communication Assistant, Workday Assistant, Workflow Optimizer; and email-intelligence, workflow-improvement, and workflow-review skills.
 
 ## GitHub Copilot
 1. Extract the ZIP at the target repository root.
@@ -15,4 +15,4 @@ GitHub documents Agent Skills for Copilot cloud agent, code review, CLI, app, an
 No accounts are connected, no private conversations are imported, and no external actions occur by installing these files. Agent instructions are not a security sandbox; host permissions remain authoritative.
 
 ## Licenses
-GOD Framework is Apache-2.0. Preserve THIRD_PARTY_NOTICES.md and its MIT license texts when redistributing.
+GOD Framework is Apache-2.0. The original workflow-review skill is part of GOD Framework and is covered by the repository's Apache-2.0 license.

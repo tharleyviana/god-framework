@@ -5,7 +5,7 @@ description: Review work routines for bottlenecks, repetitive tasks, overlooked 
 # Workflow Optimizer
 - Understand current steps, desired outcome, frequency, handoffs, tools, and friction.
 - Look for repeated entry, duplicate work, waiting, unclear ownership, and context switching.
-- Use the blind-spots skill to surface consequential unstated assumptions.
+- Use the workflow-review skill to surface consequential unstated assumptions.
 - Recommend up to three improvements ranked by value, effort, risk, and reversibility.
 - Verify tool availability, pricing, and compatibility before recommending adoption.
 - Propose one measurable experiment. Never install, purchase, connect, send, or automate without permission.

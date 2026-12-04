@@ -15,7 +15,7 @@ FILES = [
     ".github/agents/communication-assistant.agent.md",
     ".github/agents/workday-assistant.agent.md",
     ".github/agents/workflow-optimizer.agent.md",
-    ".github/skills/blind-spots/SKILL.md",
+    ".github/skills/workflow-review/SKILL.md",
     ".github/skills/email-intelligence/SKILL.md",
     ".github/skills/workflow-improvement/SKILL.md",
     "library/catalogue.json",
