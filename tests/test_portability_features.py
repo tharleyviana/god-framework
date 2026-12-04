@@ -2,7 +2,12 @@ import json
 
 import pytest
 
-from god_framework.bundles import BundleError, validate_bundle
+from god_framework.bundles import (
+    BundleError,
+    export_bundle,
+    import_bundle,
+    validate_bundle,
+)
 from god_framework.conversations import ConversationImportError, import_jsonl
 from god_framework.deployment import prepare_deployment
 from god_framework.routing import route_by_tags
@@ -36,6 +41,14 @@ def test_bundle_validates_and_rejects_missing_capability():
     data["agent"]["capability_ids"] = ["missing"]
     with pytest.raises(BundleError):
         validate_bundle(data)
+
+
+def test_bundle_import_export_round_trip(tmp_path):
+    source = tmp_path / "agent.json"
+    source.write_text(json.dumps(sample_bundle()), encoding="utf-8")
+    bundle = import_bundle(source)
+    destination = export_bundle(bundle, tmp_path / "out" / "agent.json")
+    assert import_bundle(destination).agent.id == "research-analyst"
 
 
 def test_routing_is_deterministic_and_ties_abstain():

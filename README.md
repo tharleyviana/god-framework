@@ -55,3 +55,29 @@ All public repository content, including documentation, code comments, issues, t
 ## License
 
 This project is licensed under the [Apache License 2.0](LICENSE).
+
+## Importable starter library (v0.1)
+
+The repository now includes a small, reusable starter catalogue:
+
+- Agents: Research Analyst, Writing Assistant, Workflow Coordinator.
+- Skills: Structured Research, Writing Quality, Task Orchestration, Safe Capability Intake.
+
+Each file in `library/agents/` is a self-contained JSON bundle containing an agent and its required capability definitions. Validate and load a bundle with:
+
+```python
+from god_framework.bundles import import_bundle
+
+bundle = import_bundle("library/agents/research-analyst.json")
+print(bundle.agent.name)
+```
+
+Export a validated bundle with `export_bundle(bundle, "my-agent.json")`. Import validates the schema and dependencies; it does not execute, activate, or deploy the agent.
+
+### Other portable primitives
+
+- `route_by_tags(...)`: deterministic metadata-based routing; ties and missing matches abstain.
+- `import_jsonl(..., consent=True)`: explicit, bounded import of user-provided conversation exports, with include/exclude controls and untrusted-content labels.
+- `prepare_deployment(...)`: creates an adapter-neutral manifest only after explicit permission approval. Its status remains `prepared_not_deployed`.
+
+See [Importable Library v0.1](docs/architecture/importable-library-v0.1.md) for scope and limitations. These are foundation primitives, not a production runtime or one-click platform installer.
