@@ -32,8 +32,10 @@ This roadmap describes intended phases, not promised delivery dates. A phase is 
 
 ## Phase 4 — Activation and Runtime
 - [x] Deterministic metadata routing primitive.
-- [ ] Single live entry point, specialist execution, and context handoff.
-- [ ] Initial production runtime adapter.
+- [x] Provider-neutral runtime orchestration, permission gates, compatibility checks, and audit events.
+- [x] Stub-adapter integration tests for the execution boundary.
+- [ ] Single live entry point, persistent context handoff, and user-facing activation.
+- [ ] Initial production runtime adapter (provider selection and credentials required).
 
 ## Phase 5 — Platform Expansion
 - [ ] OpenAI adapter.

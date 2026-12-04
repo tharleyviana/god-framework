@@ -103,6 +103,12 @@ Strategies are `reuse`, `compose`, and `create`. A proposal is not an active age
 
 See [Agent Discovery and Builder v0.1](docs/architecture/agent-discovery-builder-v0.1.md).
 
+### Activation and Runtime Layer v0.1
+
+The runtime core connects local discovery to an explicitly supplied adapter. It checks that a single specialist is a clear match, verifies permission approval and capability validation, enforces adapter compatibility, and returns structured execution evidence. Ambiguous matches and capability gaps safely abstain for review.
+
+The core currently ships with an adapter contract and stub-based tests, not a production provider integration. No model call, tool execution, or deployment is implied. See [Activation and Runtime Layer](docs/architecture/activation-runtime-v0.1.md).
+
 ### Other portable primitives
 
 - `route_by_tags(...)`: deterministic metadata-based routing; ties and missing matches abstain.

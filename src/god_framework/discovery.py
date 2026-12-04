@@ -100,6 +100,13 @@ class DiscoveryEngine:
         self.registry = CapabilityRegistry(capabilities.values())
         self.registry.validate()
 
+    def get_agent_bundle(self, agent_id: str) -> AgentBundle:
+        """Return a previously validated bundle from the local catalogue."""
+        try:
+            return self._agents[agent_id][0]
+        except KeyError as exc:
+            raise ValueError(f"Unknown agent: {agent_id}") from exc
+
     def discover(self, query: str, *, limit: int = 5) -> DiscoveryResult:
         """Recommend existing agents or skills using explainable token overlap."""
         if not isinstance(query, str) or not query.strip():
