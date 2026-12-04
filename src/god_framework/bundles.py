@@ -16,7 +16,7 @@ class AgentBundle(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    bundle_version: str = Field(pattern=r"^\\d+\\.\\d+\\.\\d+$")
+    bundle_version: str = Field(pattern=r"^\d+\.\d+\.\d+$")
     agent: AgentDefinition
     capabilities: list[CapabilityDefinition] = Field(default_factory=list)
 
@@ -54,7 +54,7 @@ def export_bundle(bundle: AgentBundle, path: str | Path) -> Path:
     destination = Path(path)
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text(
-        json.dumps(validated.model_dump(mode="json"), indent=2, ensure_ascii=False) + "\\n",
+        json.dumps(validated.model_dump(mode="json"), indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
     return destination
