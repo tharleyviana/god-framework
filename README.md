@@ -60,8 +60,15 @@ This project is licensed under the [Apache License 2.0](LICENSE).
 
 The repository includes a reusable starter catalogue:
 
-- Agents: Research Analyst, Writing Assistant, Workflow Coordinator.
-- Skills: Structured Research, Writing Quality, Task Orchestration, Safe Capability Intake.
+- Core agents: Research Analyst, Writing Assistant, Workflow Coordinator.
+- Additional starter agents: Communication Assistant, Workday Assistant, Workflow Optimizer.
+- Skills: Structured Research, Writing Quality, Task Orchestration, Safe Capability Intake, Email Intelligence, Workflow Improvement, and Blind Spots Review.
+
+### GOD Starter Pack v0.1
+
+A three-agent package for everyday work is available for GitHub Copilot-compatible environments: Communication Assistant, Workday Assistant, and Workflow Optimizer. It includes native `.github/agents/*.agent.md` and `.github/skills/*/SKILL.md` files plus portable GOD JSON bundles. See [installation instructions](docs/starter-pack/INSTALL.md). Build locally with `python scripts/build_starter_pack.py`; GitHub Actions publishes the ZIP as a workflow artifact. Copilot skill support and agent selection vary by host. This package does not connect Copilot to a hosted GOD runtime or Agent Lake.
+
+The first-pass needs analyzer maps explicit phrases to candidate agents; it is deterministic, not semantic AI. Recommendations require user review and do not grant permissions or activate agents. See [User Needs Analysis v0.1](docs/architecture/user-needs-analysis-v0.1.md) and [Third-Party Notices](THIRD_PARTY_NOTICES.md).
 
 Each file in `library/agents/` is a self-contained JSON bundle containing an agent and its required capability definitions. Validate and load a bundle with:
 

@@ -19,6 +19,9 @@ This roadmap describes intended phases, not promised delivery dates. A phase is 
 - [x] Optional user-provided JSONL conversation importer.
 - [x] Explicit consent, include/exclude controls, bounded parsing, and untrusted-content labelling.
 - [x] Local agent and capability discovery with explainable lexical matching.
+- [x] First-pass deterministic user-needs signals and explainable recommendations (not semantic understanding).
+- [x] Six-agent local starter catalogue and three-agent workplace starter pack.
+- [x] GitHub Copilot native custom-agent and Agent Skills files with a generated ZIP artifact.
 - [x] Reuse-first strategy selection: reuse, compose, or identify a capability gap.
 - [ ] Provider-specific export normalization and conversation pattern analysis.
 - [ ] Semantic discovery and agent recommendations from analyzed conversation patterns.

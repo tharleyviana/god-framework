@@ -12,7 +12,7 @@ def test_lake_exposes_shared_catalogue_without_selecting_agents():
     lake = AgentLake(LIBRARY)
     ecosystem = PersonalizedAgentEcosystem(user_id="user-a")
 
-    assert len(lake.entries) == 3
+    assert len(lake.entries) == 6
     assert ecosystem.selected_agent_ids == set()
     assert ecosystem.list_selected(lake) == ()
 
