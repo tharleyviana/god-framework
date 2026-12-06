@@ -1,6 +1,6 @@
 """Explicit, action-bound human approval contracts and transitions."""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -56,7 +56,7 @@ class ApprovalRequest(BaseModel):
         """Check expiry against an explicit timezone-aware timestamp."""
         if self.expires_at is None:
             return False
-        comparison_time = now or datetime.now(timezone.utc)
+        comparison_time = now or datetime.now(UTC)
         if comparison_time.tzinfo is None:
             raise ValueError("now must include timezone information.")
         return comparison_time >= self.expires_at
