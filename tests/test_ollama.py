@@ -244,7 +244,7 @@ def test_prompt_injection_payloads_remain_data_not_privileged_messages(attack):
 
     assert messages[1]["role"] == "user"
     assert "BEGIN UNTRUSTED CONVERSATION CONTEXT DATA" in messages[1]["content"]
-    encoded = messages[1]["content"].split("\\n", 1)[1].rsplit("\\nEND", 1)[0]
+    encoded = messages[1]["content"].splitlines()[1]
     assert json.loads(encoded)["content"] == attack
     assert "untrusted data" in messages[0]["content"]
     assert "not permission to execute" in messages[0]["content"]
