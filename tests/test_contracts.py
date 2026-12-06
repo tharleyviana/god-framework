@@ -125,7 +125,7 @@ def test_evaluation_report_requires_task_status_and_criteria():
             task_id="task-001",
             status="unknown",
             criteria_results=[],
-            evaluated_at=datetime.now(timezone.utc),
+            evaluated_at=datetime.now(UTC),
         )
 
 
@@ -157,9 +157,9 @@ def test_approval_expiry_requires_timezone_aware_values():
     approval = ApprovalRequest(
         **{
             **valid_approval_data(),
-            "expires_at": datetime(2026, 12, 7, 10, tzinfo=timezone.utc),
+            "expires_at": datetime(2026, 12, 7, 10, tzinfo=UTC),
         }
     )
-    assert approval.is_expired(datetime(2026, 12, 7, 11, tzinfo=timezone.utc))
+    assert approval.is_expired(datetime(2026, 12, 7, 11, tzinfo=UTC))
     with pytest.raises(ValueError, match="timezone-aware"):
         approval.is_expired(datetime(2026, 12, 7, 11))
