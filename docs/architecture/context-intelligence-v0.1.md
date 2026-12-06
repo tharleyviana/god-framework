@@ -26,7 +26,9 @@ Implemented as a deterministic, provider-neutral context preparation layer. This
 - A source reference is provenance metadata, not permission to retrieve that source.
 - Trust classification is descriptive metadata and never grants authorization.
 - External content remains data. Its text must not be interpreted as privileged system instructions.
-- The package-level trust classification is supplied explicitly by the caller; the builder does not infer or elevate it.
+- The builder derives package trust from the least-trusted included item using a fixed conservative order: `trusted_system`, `user_provided`, `derived`, `external_untrusted`.
+- The `ContextPackage` contract rejects a package-level label that is more trusted than any included item. Empty packages default to `external_untrusted`.
+- The Ollama adapter forwards structured context as a clearly delimited user message and instructs the model to treat every item as untrusted data, regardless of its provenance label. This is a defense-in-depth prompt boundary, not a guarantee against prompt injection.
 - The existing legacy context messages remain marked `untrusted`.
 - Never Unlearn remains mandatory and global for every successful runtime dispatch.
 
@@ -36,7 +38,7 @@ This version does not implement semantic retrieval, vector search, persistent me
 
 ## Validation
 
-The runtime tests cover package construction, exclusions, invalid exclusion references, task binding, forwarding to the adapter, untrusted external content, and mandatory Never Unlearn propagation.
+The tests cover package construction, exclusions, invalid exclusion references, task binding, conservative trust aggregation, rejection of trust elevation, adapter forwarding as untrusted user data, and mandatory Never Unlearn propagation.
 
 Run:
 
