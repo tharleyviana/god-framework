@@ -6,8 +6,15 @@ from god_framework.contracts import (
     ContextItem,
     ContextPackage,
     TaskContract,
-    TrustClassification,
 )
+
+
+_TRUST_RANK = {
+    "trusted_system": 0,
+    "user_provided": 1,
+    "derived": 2,
+    "external_untrusted": 3,
+}
 
 
 class ContextIntelligence:
@@ -25,9 +32,8 @@ class ContextIntelligence:
         context_id: str,
         items: Sequence[ContextItem],
         excluded_item_ids: Sequence[str] = (),
-        trust_classification: TrustClassification,
     ) -> ContextPackage:
-        """Create a validated package and explicitly omit selected items."""
+        """Create a package whose trust is conservatively derived from its items."""
         item_ids = [item.item_id for item in items]
         if len(item_ids) != len(set(item_ids)):
             raise ValueError("Context item identifiers must be unique.")
@@ -42,10 +48,19 @@ class ContextIntelligence:
         if unknown_exclusions:
             raise ValueError("Every excluded item identifier must refer to a supplied item.")
 
-        selected_items = [item for item in items if item.item_id not in set(excluded)]
+        excluded_set = set(excluded)
+        selected_items = [item for item in items if item.item_id not in excluded_set]
         source_references = list(dict.fromkeys(
             item.source_reference for item in selected_items
         ))
+        package_trust = (
+            max(
+                selected_items,
+                key=lambda item: _TRUST_RANK[item.trust_classification],
+            ).trust_classification
+            if selected_items
+            else "external_untrusted"
+        )
 
         return ContextPackage(
             context_id=context_id,
@@ -53,5 +68,5 @@ class ContextIntelligence:
             items=selected_items,
             excluded_items=excluded,
             source_references=source_references,
-            trust_classification=trust_classification,
+            trust_classification=package_trust,
         )
