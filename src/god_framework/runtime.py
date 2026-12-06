@@ -36,7 +36,7 @@ class ExecutionRequest(BaseModel):
     context_package: ContextPackage | None = None
 
     @model_validator(mode="after")
-    def validate_context_task_binding(self) -> "ExecutionRequest":
+    def validate_context_task_binding(self) -> ExecutionRequest:
         if (self.task_contract is None) != (self.context_package is None):
             raise ValueError("task_contract and context_package must be supplied together.")
         if self.context_package and self.task_contract:
