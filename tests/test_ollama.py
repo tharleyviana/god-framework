@@ -297,5 +297,5 @@ def test_structured_context_injection_is_json_encoded_inside_untrusted_envelope(
 
     assert messages[1]["role"] == "user"
     assert "BEGIN UNTRUSTED STRUCTURED CONTEXT DATA" in messages[1]["content"]
-    decoded = json.loads(messages[1]["content"].split("\\n", 1)[1].rsplit("\\nEND", 1)[0])
+    decoded = json.loads(messages[1]["content"].split("\n", 1)[1].rsplit("\nEND", 1)[0])
     assert decoded["items"][0]["content"] == attack
