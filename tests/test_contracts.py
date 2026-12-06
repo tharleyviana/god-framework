@@ -161,5 +161,5 @@ def test_approval_expiry_requires_timezone_aware_values():
         }
     )
     assert approval.is_expired(datetime(2026, 12, 7, 11, tzinfo=UTC))
-    with pytest.raises(ValueError, match="timezone-aware"):
+    with pytest.raises(ValueError, match="timezone information"):
         approval.is_expired(datetime(2026, 12, 7, 11))
