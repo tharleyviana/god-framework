@@ -29,7 +29,9 @@ Implemented as a deterministic, provider-neutral context preparation layer. This
 - The builder derives package trust from the least-trusted included item using a fixed conservative order: `trusted_system`, `user_provided`, `derived`, `external_untrusted`.
 - The `ContextPackage` contract rejects a package-level label that is more trusted than any included item. Empty packages default to `external_untrusted`.
 - The Ollama adapter forwards structured context as a clearly delimited user message and instructs the model to treat every item as untrusted data, regardless of its provenance label. This is a defense-in-depth prompt boundary, not a guarantee against prompt injection.
-- The existing legacy context messages remain marked `untrusted`.
+- Every caller-supplied conversation-history entry is serialized as JSON inside an untrusted user message. Its claimed `user`, `assistant`, or `tool` role is retained only as data; it never becomes provider message authority.
+- Adversarial tests cover instruction overrides, fake system/developer roles, serialized chat-token markers, forged authorization, governance override attempts, and delimiter injection in structured context.
+- These tests validate message construction and trust-boundary invariants; they do not prove that a particular model will resist every prompt injection.
 - Never Unlearn remains mandatory and global for every successful runtime dispatch.
 
 ## Explicit non-goals
