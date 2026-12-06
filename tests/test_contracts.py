@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 from pydantic import ValidationError
@@ -115,7 +115,7 @@ def test_evaluation_report_requires_task_status_and_criteria():
         ],
         evidence_references=["e-1"],
         warnings=["One secondary source was unavailable."],
-        evaluated_at=datetime.now(timezone.utc),
+        evaluated_at=datetime.now(UTC),
     )
     restored = EvaluationReport.model_validate_json(report.model_dump_json())
     assert restored == report
