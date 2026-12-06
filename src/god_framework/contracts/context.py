@@ -2,7 +2,7 @@
 
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 
 TrustClassification = Literal[
@@ -11,6 +11,13 @@ TrustClassification = Literal[
     "external_untrusted",
     "derived",
 ]
+
+_TRUST_RANK = {
+    "trusted_system": 0,
+    "user_provided": 1,
+    "derived": 2,
+    "external_untrusted": 3,
+}
 
 
 class ContextItem(BaseModel):
@@ -45,3 +52,16 @@ class ContextPackage(BaseModel):
         if len(normalized) != len(set(normalized)):
             raise ValueError("Duplicate references are not allowed.")
         return normalized
+
+    @model_validator(mode="after")
+    def prevent_package_trust_elevation(self) -> "ContextPackage":
+        if self.items:
+            least_trusted = max(
+                self.items,
+                key=lambda item: _TRUST_RANK[item.trust_classification],
+            ).trust_classification
+            if self.trust_classification != least_trusted:
+                raise ValueError(
+                    "Package trust classification must match the least-trusted included item."
+                )
+        return self

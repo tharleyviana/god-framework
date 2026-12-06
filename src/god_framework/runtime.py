@@ -4,9 +4,10 @@ from __future__ import annotations
 
 from typing import Literal, Protocol
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from god_framework.bundles import AgentBundle
+from god_framework.contracts import ContextPackage, TaskContract
 from god_framework.discovery import DiscoveryEngine
 from god_framework.governance import GovernancePolicy, NEVER_UNLEARN_POLICY
 
@@ -31,6 +32,17 @@ class ExecutionRequest(BaseModel):
     user_input: str = Field(min_length=1, max_length=20_000)
     approved_permissions: set[str] = Field(default_factory=set)
     context: list[ExecutionContextMessage] = Field(default_factory=list)
+    task_contract: TaskContract | None = None
+    context_package: ContextPackage | None = None
+
+    @model_validator(mode="after")
+    def validate_context_task_binding(self) -> ExecutionRequest:
+        if (self.task_contract is None) != (self.context_package is None):
+            raise ValueError("task_contract and context_package must be supplied together.")
+        if self.context_package and self.task_contract:
+            if self.context_package.task_id != self.task_contract.task_id:
+                raise ValueError("Context package task_id must match task_contract.task_id.")
+        return self
 
 
 class RuntimePayload(BaseModel):
@@ -40,6 +52,7 @@ class RuntimePayload(BaseModel):
 
     request: ExecutionRequest
     bundle: AgentBundle
+    context_package: ContextPackage | None = None
     adapter_id: str
     governance_policies: list[GovernancePolicy] = Field(default_factory=list)
 
@@ -218,6 +231,7 @@ class RuntimeEngine:
         payload = RuntimePayload(
             request=request,
             bundle=bundle,
+            context_package=request.context_package,
             adapter_id=self.adapter_id,
             governance_policies=[NEVER_UNLEARN_POLICY],
         )
