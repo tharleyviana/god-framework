@@ -247,10 +247,13 @@ def test_execution_request_requires_matching_task_and_context_package():
         trust_classification="external_untrusted",
     )
     with pytest.raises(ValidationError, match="must match"):
-        request("research").model_copy(update={
-            "task_contract": task,
-            "context_package": package,
-        })
+        ExecutionRequest(
+            request_id="request-001",
+            workspace_id="workspace-001",
+            user_input="research",
+            task_contract=task,
+            context_package=package,
+        )
 
 
 def test_runtime_forwards_structured_context_without_trusting_its_contents():
