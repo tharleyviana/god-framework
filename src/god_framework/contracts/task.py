@@ -16,7 +16,9 @@ class TaskContract(BaseModel):
     source_requirements: list[str] = Field(default_factory=list, max_length=50)
     completion_criteria: list[str] = Field(min_length=1, max_length=50)
 
-    @field_validator("required_outputs", "constraints", "source_requirements", "completion_criteria")
+    @field_validator(
+        "required_outputs", "constraints", "source_requirements", "completion_criteria"
+    )
     @classmethod
     def validate_non_blank_unique_items(cls, values: list[str]) -> list[str]:
         normalized = [value.strip() for value in values]
